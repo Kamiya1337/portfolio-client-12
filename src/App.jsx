@@ -1,14 +1,12 @@
-import { useEffect, useState } from 'react';
-import { BookOpenText, Printer, X } from 'lucide-react';
+import { useEffect } from 'react';
+import { BookOpenText, Printer } from 'lucide-react';
 import HomeTab from './components/HomeTab';
 import ProjectsTab from './components/ProjectsTab';
 import RubricTable from './components/RubricTable';
 import Summary from './components/Summary';
-import PrintView from './components/PrintView';
 import { portfolioData } from './data/portfolioData';
 
 export default function App() {
-  const [showPrintView, setShowPrintView] = useState(false);
   const { student } = portfolioData;
 
   useEffect(() => {
@@ -39,22 +37,6 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  if (showPrintView) {
-    return (
-      <div className="min-h-screen bg-white">
-        <button
-          type="button"
-          onClick={() => setShowPrintView(false)}
-          className="no-print fixed right-5 top-5 z-[70] inline-flex items-center gap-2 rounded-full border border-academic-border bg-white px-4 py-2 text-sm font-bold text-academic-ink shadow-soft transition hover:border-academic-rose hover:text-academic-deep-rose"
-        >
-          <X size={17} />
-          Quay lại portfolio
-        </button>
-        <PrintView />
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen overflow-x-hidden bg-academic-background text-academic-ink">
       <header className="sticky top-0 z-50 border-b border-academic-border/70 bg-academic-background/88 backdrop-blur-md">
@@ -80,14 +62,6 @@ export default function App() {
               <a className="nav-link" href="#bai-tap">Bài tập</a>
               <a className="nav-link" href="#tong-ket">Tổng kết</a>
             </nav>
-            <button
-              type="button"
-              onClick={() => setShowPrintView(true)}
-              className="editorial-button inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-bold md:h-auto md:w-auto md:gap-2 md:px-5 md:py-3 md:text-sm"
-            >
-              <Printer size={17} />
-              <span className="hidden md:inline">Bản in / PDF</span>
-            </button>
           </div>
         </div>
       </header>
@@ -129,9 +103,6 @@ export default function App() {
               <div className="mt-4 space-y-2 text-academic-muted">
                 <a className="block hover:text-academic-deep-rose" href="#bai-tap">Learning index</a>
                 <a className="block hover:text-academic-deep-rose" href="#case-studies">Case studies</a>
-                <button type="button" onClick={() => setShowPrintView(true)} className="block text-left hover:text-academic-deep-rose">
-                  Bản in / PDF
-                </button>
               </div>
             </div>
           </div>
